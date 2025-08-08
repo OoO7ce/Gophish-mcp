@@ -1,16 +1,43 @@
 # Gophish MCP Server
 
+[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![MCP](https://img.shields.io/badge/MCP-Protocol-orange.svg)](https://modelcontextprotocol.io/)
+[![Gophish](https://img.shields.io/badge/Gophish-API-red.svg)](https://getgophish.com/)
+
 基于 fastmcp 的 Gophish MCP 服务器，为大型语言模型提供完整的钓鱼活动管理功能。
 
-## 概述
+## 📋 目录
+
+- [概述](#概述)
+- [功能特性](#功能特性)
+- [快速开始](#快速开始)
+- [前置要求](#前置要求)
+- [环境变量配置](#环境变量配置)
+- [客户端配置](#客户端配置)
+- [使用示例](#使用示例)
+- [故障排除](#故障排除)
+- [安全注意事项](#安全注意事项)
+- [最佳实践](#最佳实践)
+- [项目结构](#项目结构)
+- [许可证](#许可证)
+
+## 🎯 概述
 
 这个 Gophish MCP 服务器可以与支持 MCP 协议的客户端集成，主要包括 Claude Desktop、Cursor 等。通过 MCP 协议，AI 可以智能地管理和操作 Gophish 钓鱼活动。
 
-## 功能特性
+### 🌟 主要优势
+
+- **完整的API覆盖**：提供38个工具，涵盖Gophish的所有核心功能
+- **智能集成**：与Claude、Cursor等AI工具无缝集成
+- **易于使用**：简单的配置和直观的API调用
+- **安全可靠**：支持环境变量配置，避免硬编码敏感信息
+
+## 🚀 功能特性
 
 本MCP服务器提供**38个工具**，涵盖Gophish的所有核心功能：
 
-### 活动管理 (Campaign Management) - 7个工具
+### 📊 活动管理 (Campaign Management) - 7个工具
 - 获取所有活动：`get_campaigns()`
 - 创建活动：`create_campaign(name, groups, template_name, page_name, smtp_name, url, launch_date, send_by_date)`
 - 获取活动统计：`get_campaign_stats(campaign_id)`
@@ -19,7 +46,7 @@
 - 完成活动：`complete_campaign(campaign_id)`
 - 获取活动详情：`get_campaign_by_id(campaign_id)`
 
-### 用户组管理 (Group Management) - 8个工具
+### 👥 用户组管理 (Group Management) - 8个工具
 - 获取用户组：`get_groups()`
 - 创建用户组：`create_group(name, users)`
 - 更新用户组：`update_group(group_id, name, users)`
@@ -29,7 +56,7 @@
 - 获取单个用户组摘要：`get_group_summary(group_id)`
 - 导入用户组：`import_group(csv_file_path)`
 
-### 邮件模板管理 (Template Management) - 6个工具
+### 📧 邮件模板管理 (Template Management) - 6个工具
 - 获取模板：`get_templates()`
 - 创建模板：`create_template(name, html, subject, text)`
 - 更新模板：`update_template(template_id, name, html, subject, text)`
@@ -37,7 +64,7 @@
 - 获取模板详情：`get_template_by_id(template_id)`
 - 导入邮件模板：`import_template(content, convert_links)`
 
-### 登录页面管理 (Page Management) - 6个工具
+### 🌐 登录页面管理 (Page Management) - 6个工具
 - 获取页面：`get_pages()`
 - 创建页面：`create_page(name, html, capture_credentials, capture_passwords, redirect_url)`
 - 更新页面：`update_page(page_id, name, html, capture_credentials, capture_passwords, redirect_url)`
@@ -45,78 +72,48 @@
 - 获取页面详情：`get_page_by_id(page_id)`
 - 导入网站：`import_site(url, include_resources)`
 
-### SMTP配置管理 (SMTP Management) - 5个工具
+### 📮 SMTP配置管理 (SMTP Management) - 5个工具
 - 获取SMTP配置：`get_smtp_profiles()`
 - 创建SMTP配置：`create_smtp_profile(name, host, port, username, password, from_address, ignore_cert_errors)`
 - 更新SMTP配置：`update_smtp_profile(smtp_id, name, host, port, username, password, from_address, ignore_cert_errors)`
 - 删除SMTP配置：`delete_smtp_profile(smtp_id)`
 - 获取SMTP配置详情：`get_smtp_profile_by_id(smtp_id)`
 
-### 用户管理 (User Management) - 5个工具
+### 👤 用户管理 (User Management) - 5个工具
 - 获取用户：`get_users()`
 - 创建用户：`create_user(username, password, role)`
 - 更新用户：`update_user(user_id, username, password, role)`
 - 删除用户：`delete_user(user_id)`
 - 获取用户详情：`get_user_by_id(user_id)`
 
-### 系统设置 (System Settings) - 1个工具
+### ⚙️ 系统设置 (System Settings) - 1个工具
 - 重置API密钥：`reset_api_key()`
 
-## 完整工具列表
+## 🚀 快速开始
 
-### 活动管理工具 (7个)
-1. `get_campaigns()` - 获取所有活动
-2. `create_campaign(name, groups, template_name, page_name, smtp_name, url, launch_date, send_by_date)` - 创建活动
-3. `get_campaign_stats(campaign_id)` - 获取活动统计
-4. `get_campaign_results(campaign_id)` - 获取活动结果
-5. `delete_campaign(campaign_id)` - 删除活动
-6. `complete_campaign(campaign_id)` - 完成活动
-7. `get_campaign_by_id(campaign_id)` - 获取活动详情
+### 1. 克隆仓库
+```bash
+git clone https://github.com/OoO7ce/Gophish-mcp.git
+cd Gophish-mcp
+```
 
-### 用户组管理工具 (8个)
-8. `get_groups()` - 获取所有用户组
-9. `create_group(name, users)` - 创建用户组
-10. `update_group(group_id, name, users)` - 更新用户组
-11. `delete_group(group_id)` - 删除用户组
-12. `get_group_by_id(group_id)` - 获取用户组详情
-13. `get_groups_summary()` - 获取用户组摘要
-14. `get_group_summary(group_id)` - 获取单个用户组摘要
-15. `import_group(csv_file_path)` - 从CSV文件导入用户组
+### 2. 安装依赖
+```bash
+pip install -r requirements.txt
+```
 
-### 邮件模板管理工具 (6个)
-16. `get_templates()` - 获取所有模板
-17. `create_template(name, html, subject, text)` - 创建模板
-18. `update_template(template_id, name, html, subject, text)` - 更新模板
-19. `delete_template(template_id)` - 删除模板
-20. `get_template_by_id(template_id)` - 获取模板详情
-21. `import_template(content, convert_links)` - 导入邮件模板
+### 3. 配置环境变量
+```bash
+export GOPHISH_API_KEY="your_gophish_api_key_here"
+export GOPHISH_HOST="https://localhost:3333"
+```
 
-### 登录页面管理工具 (6个)
-22. `get_pages()` - 获取所有页面
-23. `create_page(name, html, capture_credentials, capture_passwords, redirect_url)` - 创建页面
-24. `update_page(page_id, name, html, capture_credentials, capture_passwords, redirect_url)` - 更新页面
-25. `delete_page(page_id)` - 删除页面
-26. `get_page_by_id(page_id)` - 获取页面详情
-27. `import_site(url, include_resources)` - 导入网站作为登录页面
+### 4. 测试连接
+```bash
+python3 gophish_mcp_server.py
+```
 
-### SMTP配置管理工具 (5个)
-28. `get_smtp_profiles()` - 获取所有SMTP配置
-29. `create_smtp_profile(name, host, port, username, password, from_address, ignore_cert_errors)` - 创建SMTP配置
-30. `update_smtp_profile(smtp_id, name, host, port, username, password, from_address, ignore_cert_errors)` - 更新SMTP配置
-31. `delete_smtp_profile(smtp_id)` - 删除SMTP配置
-32. `get_smtp_profile_by_id(smtp_id)` - 获取SMTP配置详情
-
-### 用户管理工具 (5个)
-33. `get_users()` - 获取所有用户
-34. `create_user(username, password, role)` - 创建用户
-35. `update_user(user_id, username, password, role)` - 更新用户
-36. `delete_user(user_id)` - 删除用户
-37. `get_user_by_id(user_id)` - 获取用户详情
-
-### 系统设置工具 (1个)
-38. `reset_api_key()` - 重置API密钥
-
-## 前置要求
+## 📋 前置要求
 
 1. **Python环境**：确保已安装 Python 3.8+
 2. **依赖安装**：
@@ -126,7 +123,7 @@
 3. **Gophish服务**：需要有运行中的 Gophish 实例
 4. **环境变量**：设置必要的环境变量
 
-## 环境变量配置
+## 🔧 环境变量配置
 
 环境变量设置有两种不同的使用场景：
 
@@ -144,12 +141,12 @@ export GOPHISH_HOST="https://your-gophish-server.com:3333"
 ### 场景2：在MCP客户端配置中设置
 在 Claude Desktop 等客户端的配置文件中，环境变量通过 `env` 字段设置（见下面的客户端配置部分）。
 
-### 获取API密钥的方法：
+### 🔑 获取API密钥的方法：
 1. 登录 Gophish 管理界面
 2. 进入 Settings -> Account Settings
 3. 复制 API Key
 
-## 客户端配置
+## 🖥️ 客户端配置
 
 ### 1. Claude Desktop 配置
 
@@ -163,7 +160,7 @@ export GOPHISH_HOST="https://your-gophish-server.com:3333"
   "mcpServers": {
     "gophish": {
       "command": "python3",
-      "args": ["/Gophish-mcp/gophish_mcp_server.py"],
+      "args": ["/path/to/Gophish-mcp/gophish_mcp_server.py"],
       "env": {
         "GOPHISH_API_KEY": "your_gophish_api_key_here",
         "GOPHISH_HOST": "https://localhost:3333"
@@ -172,8 +169,6 @@ export GOPHISH_HOST="https://your-gophish-server.com:3333"
   }
 }
 ```
-
-**说明**：这里的 `env` 字段就是为 MCP 服务器进程设置环境变量，相当于在启动服务器时自动执行了 `export` 命令。
 
 ### 2. Cursor 配置
 
@@ -184,8 +179,8 @@ export GOPHISH_HOST="https://your-gophish-server.com:3333"
   "mcpServers": {
     "gophish": {
       "command": "python3",
-      "args": ["/Gophish-mcp/gophish_mcp_server.py"],
-      "cwd": "/Gophish-mcp",
+      "args": ["/path/to/Gophish-mcp/gophish_mcp_server.py"],
+      "cwd": "/path/to/Gophish-mcp",
       "enabled": true,
       "env": {
         "GOPHISH_API_KEY": "your_gophish_api_key_here",
@@ -215,25 +210,23 @@ export GOPHISH_HOST="https://your-gophish-server.com:3333"
 }
 ```
 
-## 测试连接
+## 🧪 测试连接
 
 ### 1. 命令行测试
 直接运行 MCP 服务器测试连接（需要先设置环境变量）：
 ```bash
-cd /Users/noah/Documents/ToolsDev/git/Gophish-mcp
+cd /path/to/Gophish-mcp
 export GOPHISH_API_KEY="your_key"
 export GOPHISH_HOST="https://localhost:3333"
 python3 gophish_mcp_server.py
 ```
-
-**注意**：这种方式需要手动设置环境变量，适合测试和调试。在实际使用中，推荐通过 MCP 客户端配置自动设置环境变量。
 
 ### 2. 客户端测试
 在客户端中尝试调用简单的函数：
 - 首先调用 `get_campaigns()` 验证连接
 - 如果成功，说明 MCP 服务器配置正确
 
-## 使用示例
+## 📝 使用示例
 
 ### 创建完整的钓鱼活动
 
@@ -336,7 +329,7 @@ python3 gophish_mcp_server.py
    complete_campaign(campaign_id)
    ```
 
-## 故障排除
+## 🔧 故障排除
 
 ### 常见问题
 
@@ -364,7 +357,7 @@ python3 gophish_mcp_server.py
 3. **验证MCP协议**
    使用 MCP 调试工具检查通信
 
-## 安全注意事项
+## 🔒 安全注意事项
 
 1. **API密钥安全**
    - 不要在代码中硬编码 API 密钥
@@ -378,128 +371,7 @@ python3 gophish_mcp_server.py
    - 为 MCP 服务器创建专用的 Gophish 用户
    - 限制 API 密钥的权限范围
 
-## 活动管理功能
-
-根据[Gophish官方API文档](https://docs.getgophish.com/api-documentation/campaigns)，活动包含以下字段：
-
-```json
-{
-  "id": 1,
-  "name": "Example Campaign",
-  "created_date": "2018-10-08T15:56:29.48815Z",
-  "launch_date": "2018-10-08T15:56:00Z",
-  "send_by_date": "0001-01-01T00:00:00Z",
-  "completed_date": "0001-01-01T00:00:00Z",
-  "template": { "name": "Example Template" },
-  "page": { "name": "Example Landing Page" },
-  "status": "In progress",
-  "results": [...],
-  "groups": [{ "name": "Example Group" }],
-  "timeline": [...],
-  "smtp": { "name": "Example Sending Profile" },
-  "url": "http://localhost"
-}
-```
-
-### 活动调度功能
-- **`launch_date`**: 活动启动时间（ISO8601格式）
-- **`send_by_date`**: 邮件发送截止时间（用于分散发送）
-
-### 活动结果统计
-- **`get_campaign_stats()`**: 获取活动摘要统计
-- **`get_campaign_results()`**: 获取详细的活动结果和事件时间线
-
-### 活动状态
-- **In progress**: 进行中
-- **Completed**: 已完成
-- **Scheduled**: 已调度
-
-## 邮件模板功能
-
-根据[Gophish官方API文档](https://docs.getgophish.com/api-documentation/templates)，邮件模板包含以下字段：
-
-```json
-{
-  "id": 1,
-  "name": "Password Reset Template",
-  "subject": "{{.FirstName}}, please reset your password.",
-  "text": "Please reset your password here: {{.URL}}",
-  "html": "<html><head></head><body>Please reset your password <a href=\"{{.URL}}\">here</a></body></html>",
-  "modified_date": "2016-11-21T18:30:11.1477736-06:00",
-  "attachments": []
-}
-```
-
-### 模板变量支持
-- **`{{.FirstName}}`**: 用户名字
-- **`{{.LastName}}`**: 用户姓氏
-- **`{{.URL}}`**: 活动URL
-- **`{{.Tracker}}`**: 跟踪像素（用于邮件打开跟踪）
-
-### 邮件导入功能
-- **`import_template(content, convert_links)`**: 从原始邮件内容导入模板
-- **`content`**: RFC 2045格式的原始邮件内容（包含邮件头）
-- **`convert_links`**: 是否自动将邮件中的链接转换为 `{{.URL}}`
-
-### 附件支持
-模板支持附件，附件结构：
-```json
-{
-  "content": "base64编码的内容",
-  "type": "application/pdf",
-  "name": "document.pdf"
-}
-```
-
-## 用户组数据结构
-
-根据[Gophish官方API文档](https://docs.getgophish.com/api-documentation/users-and-groups)，用户组包含以下字段：
-
-```json
-{
-    "id": 1,
-    "name": "Example Group",
-    "modified_date": "2018-10-08T15:56:13.790016Z",
-    "targets": [
-        {
-            "email": "user@example.com",
-            "first_name": "Example",
-            "last_name": "User",
-            "position": "Systems Administrator"
-        }
-    ]
-}
-```
-
-### 用户组摘要功能
-- `get_groups_summary()`: 获取所有用户组的摘要信息（包含成员数量）
-- `get_group_summary(group_id)`: 获取单个用户组的摘要信息
-
-### CSV导入功能
-- `import_group(csv_file_path)`: 从CSV文件导入用户组数据
-- CSV格式应包含：email, first_name, last_name, position
-
-## 凭据捕获功能
-
-### 登录页面凭据捕获
-根据[Gophish官方API文档](https://docs.getgophish.com/api-documentation/landing-pages)，登录页面支持两种凭据捕获模式：
-
-1. **`capture_credentials`**: 捕获所有用户输入（默认开启）
-2. **`capture_passwords`**: 捕获密码输入（默认关闭，因为密码以明文存储）
-
-### 安全建议
-- 默认情况下不捕获密码，避免明文存储敏感信息
-- 使用 `redirect_url` 参数在用户提交凭据后重定向到指定页面
-- 通过 `import_site()` 功能可以轻松导入现有网站作为登录页面
-
-## 变量支持
-
-邮件模板支持以下变量：
-- `{{.FirstName}}`: 用户名字
-- `{{.LastName}}`: 用户姓氏
-- `{{.URL}}`: 活动URL
-
-## 最佳实践
+## 💡 最佳实践
 
 - 按部门或职能创建用户组
 - 使用公司邮箱作为发件人地址
@@ -507,7 +379,7 @@ python3 gophish_mcp_server.py
 - 定期更换API密钥
 - 监控活动效果并及时调整
 
-## 更新和维护
+## 🔄 更新和维护
 
 1. **定期更新依赖**
    ```bash
@@ -520,16 +392,32 @@ python3 gophish_mcp_server.py
 3. **备份配置**
    定期备份 MCP 客户端配置和环境变量设置
 
-## 项目结构
+## 📁 项目结构
 
 ```
 Gophish-mcp/
 ├── gophish_mcp_server.py          # 核心MCP服务器代码
 ├── requirements.txt                # Python依赖配置
 ├── README.md                      # 使用说明文档
-└── claude_desktop_config_example.json  # Claude Desktop配置示例
+└── .gitignore                     # Git忽略文件配置
 ```
 
-## 许可证
+## 📄 许可证
 
 本项目基于 MIT 许可证开源。
+
+## 🤝 贡献
+
+欢迎提交 Issue 和 Pull Request！
+
+## 📞 支持
+
+如果您遇到问题或有建议，请：
+
+1. 查看 [故障排除](#故障排除) 部分
+2. 提交 [Issue](https://github.com/OoO7ce/Gophish-mcp/issues)
+3. 联系维护者
+
+---
+
+**⭐ 如果这个项目对您有帮助，请给我一个星标！**
