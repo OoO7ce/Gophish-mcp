@@ -1,0 +1,14 @@
+# Gophish MCP Server Dependencies
+# 兼容 Python 3.8+ 和 Python 3.13
+
+# 核心依赖
+fastmcp>=2.9.0
+
+# 类型提示支持（Python 3.8兼容性）
+typing-extensions>=4.0.0
+
+# 注意：此项目使用Python标准库进行HTTP请求
+# - urllib.request 用于HTTP通信
+# - ssl 用于SSL/TLS处理
+# - json 用于JSON序列化
+# 因此无需额外的HTTP客户端库 
